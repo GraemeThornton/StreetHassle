@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Street Hassle</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#16252e;color:#17202d;font: bold 17px Arial;overflow:hidden}
+canvas{display:block;touch-action:none}
+button,.panel{font:inherit;color:inherit;border:3px solid #17202d;border-radius:9px;background:#fff5d9;box-shadow:0 4px #17202d;padding:10px 17px}
+button{cursor:pointer}button:hover,button.active{background:#ffbf25}button:active{transform:translateY(3px)}
+#cover{position:fixed;inset:0;z-index:4;background:linear-gradient(#08142466,transparent 44%,transparent 82%,#08142480),url('./ConceptArt/14-Town-Cast.png') center/cover;display:flex;align-items:center;justify-content:space-between;flex-direction:column;padding:7vh 0}
+h1{font:italic 1000 clamp(40px,9vw,145px)/1 Impact,Arial Black,sans-serif;letter-spacing:-.055em;text-transform:uppercase;transform:rotate(-4deg);color:#fff6d9;-webkit-text-stroke:.032em #121d28;text-shadow:.035em .06em #121d28;margin:0}
+h1 span{color:#ffbd26}#start{background:#ffbc23;font-size:28px;padding:12px 70px;transform:rotate(-2deg)}#start:hover{background:#fff1be}
+header,footer{position:fixed;left:0;right:0;display:flex;justify-content:center;gap:10px;align-items:center;flex-wrap:wrap;pointer-events:none}
+header{top:16px}footer{bottom:20px}button{pointer-events:auto}#go{color:white;background:#066763}#go:hover{background:#14464c}#note{width:100%;text-align:center;color:white;text-shadow:0 1px 4px black}
+[hidden]{display:none!important}@media(max-width:700px){button,.panel{padding:8px;font-size:13px}footer,header{gap:4px}}
+</style></head>
+<body>
+<section id="cover"><h1>Street <span>Hassle</span></h1><button id="start">Start ▶</button></section>
+<main hidden><header><div class="panel">Street Hassle</div><div class="panel" id="score"></div><button id="go">Start round ▶</button></header>
+<footer><div id="note"></div><button data-i="0">Hot dogs · £30</button><button data-i="1">Juggler · £20</button><button data-i="2">Sign · £10</button><button id="undo">Undo</button></footer></main>
+<script type="module" src="/game.js"></script></body></html>
