@@ -8,8 +8,9 @@ $('main').prepend(renderer.domElement)
 scene.background=new T.Color('#78959b')
 camera.position.set(-6,30,38)
 camera.lookAt(0,0,0)
+camera.updateMatrixWorld()
 function resize(){
-  const a=innerWidth/innerHeight, w=Math.max(21,13/a)
+  const a=innerWidth/innerHeight, w=Math.max(21,12*a)
   Object.assign(camera,{left:-w,right:w,top:w/a,bottom:-w/a})
   camera.updateProjectionMatrix()
   renderer.setSize(innerWidth,innerHeight)
@@ -115,6 +116,7 @@ ring.rotation.x=-Math.PI/2;ring.visible=false;scene.add(ring)
 function aim(e){
   ray.setFromCamera(new T.Vector2(2*e.clientX/innerWidth-1,1-2*e.clientY/innerHeight),camera)
   const p=ray.ray.intersectPlane(floor,new T.Vector3())
+  if(!p){ring.visible=false;return null}
   ring.visible=!running && Math.abs(p.x)<17 && Math.abs(p.z)<4.5
   ring.position.set(p.x,.04,p.z)
   return p
